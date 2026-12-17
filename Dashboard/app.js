@@ -216,6 +216,9 @@ function wire() {
   [S, T] = await loadMeta();
   $("fDate").innerHTML = T.daily.map((r) => `<option>${r.date}</option>`).reverse().join("");
   $("fDate").value = T.daily.reduce((a, r) => (r.eligible > a.eligible ? r : a)).date; // busiest day by default
-  wire(); renderExec(); renderModels(); renderEvidence(); renderGroups(); renderData(); loadQueue();
-  const h = location.hash.slice(1); if (h) document.querySelector(`.tab[data-tab="${h}"]`)?.click(); else flush("exec");
+  wire(); renderExec(); renderModels(); renderEvidence(); renderGroups(); renderData();
+  const queued = loadQueue();
+  const [h, opt] = location.hash.slice(1).split("&");
+  if (h) document.querySelector(`.tab[data-tab="${h}"]`)?.click(); else flush("exec");
+  if (opt === "detail") queued.then(() => rows[0] && openDrawer(rows[0])); // deep link: #queue&detail opens the top record
 })();

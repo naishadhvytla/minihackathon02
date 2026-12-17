@@ -1,0 +1,4 @@
+Place the organiser input here:
+  UC04_Agriculture.zip  (or the extracted UC04_Agriculture_Unclean_500k.json)
+If it is missing, Code/UC04_Crop_Stress_Yield_Risk.ipynb downloads the same zip from
+https://github.com/naishadhvytla/minihackathon02/raw/main/Support/input/UC04_Agriculture.zip

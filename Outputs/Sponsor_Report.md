@@ -5,7 +5,7 @@ subtitle: "Sponsor report · Mini Hackathon 02"
 
 **Team:** Naishadh Vytla · Trivikram · Hasini · Akhil
 
-**Deliverables:** `UC04_Crop_Stress_Yield_Risk.ipynb` (full pipeline, runs in Colab in about 5 minutes) · field-review dashboard (Netlify + Supabase) · `outputs/` (all tables and the ranked queue)
+**Deliverables:** `Code/UC04_Crop_Stress_Yield_Risk.ipynb` (full pipeline, runs in Colab in about 5 minutes) · field-review dashboard (Netlify + Supabase) · `Outputs/` (all tables and the ranked queue)
 
 > All records are simulated. The product ranks plot observations for a **field review** within the 15 % capacity. It does **not** diagnose crop disease and does **not** show that any treatment works.
 
@@ -44,10 +44,10 @@ Split **by plot**: 70 % train, 10 % calibration, 20 % test (3,920 test plots, 97
 
 | Model | ROC-AUC (95 % CI) | Precision @15 % | Cost / 1k (95 % CI) | Yield MAE | Δ cost under failures | Train time |
 |---|---|---:|---|---:|---:|---:|
-| **Logistic Regression** | **0.672 (0.668–0.678)** | **41.0 %** | **10,558 (10,359–10,699)** | 4.13 pp | +131 | **5 s** |
-| Random Forest | 0.672 (0.668–0.677) | 40.9 % | 10,572 (10,371–10,706) | 4.11 pp | +130 | 82 s |
-| XGBoost | 0.671 (0.666–0.675) | 40.5 % | 10,604 (10,410–10,739) | 4.11 pp | +329 | 19 s |
-| LightGBM | 0.670 (0.666–0.675) | 40.2 % | 10,637 (10,434–10,767) | 4.10 pp | +189 | 14 s |
+| **Logistic Regression** | **0.672 (0.668–0.678)** | **41.0 %** | **10,558 (10,359–10,699)** | 4.13 pp | +131 | **4.5 s** |
+| Random Forest | 0.672 (0.668–0.677) | 40.9 % | 10,572 (10,371–10,706) | 4.11 pp | +130 | 79 s |
+| XGBoost | 0.671 (0.666–0.675) | 40.5 % | 10,604 (10,410–10,739) | 4.11 pp | +329 | 17 s |
+| LightGBM | 0.670 (0.666–0.675) | 40.2 % | 10,637 (10,434–10,767) | 4.10 pp | +189 | 15 s |
 
 ### Why Logistic Regression
 
@@ -56,7 +56,7 @@ We fixed the rule before testing: (1) lowest business cost on unseen plots; (2) 
 1. **It had the lowest cost.** It was cheapest in 70 % of plot-bootstrap resamples. Only Random Forest is statistically tied with it.
 2. **More complexity bought nothing.** All four families fall within 0.002 AUC of each other. The signal in these measurements is modest and close to linear: drier soil, lower canopy index and hotter, drier recent days all raise risk. The tree ensembles have nothing extra to find, and the boosters overfit slightly.
 3. **It is as robust as the best alternative.** Its average cost increase across five input-failure scenarios (+131) is the same as Random Forest's (+130). XGBoost (+329) and LightGBM (+189) degrade much more, mostly on new plots with no history (AUC 0.54 and 0.58).
-4. **It is the cheapest to run and to explain.** It trains 15× faster than Random Forest, takes 0.01 MB instead of 50 MB, and every score breaks down exactly into per-feature contributions. Those contributions are shown as "what pushed the score up" on each queue record.
+4. **It is the cheapest to run and to explain.** It trains 17× faster than Random Forest, takes 0.01 MB instead of 15 MB, and every score breaks down exactly into per-feature contributions. Those contributions are shown as "what pushed the score up" on each queue record.
 
 **Yield loss.** A Ridge regressor of the same family predicts expected loss with MAE 4.13 percentage points. A split-conformal 80 % range, sized per risk decile, covered **80.5 %** of held-out outcomes (target 80 %). Its mean width is 7.8 pp. Loss is zero for most observations and 10–30 % when stress happens, so the dashboard always shows the range, not only the point estimate.
 

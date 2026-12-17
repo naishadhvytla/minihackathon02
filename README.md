@@ -8,7 +8,7 @@ Decision-support prototype for the **UC04 Agricultural Crop Stress and Yield Ris
 |---|---|
 | Full pipeline (cleaning → 4 models → choice → queue), single notebook | [`UC04_Crop_Stress_Yield_Risk.ipynb`](UC04_Crop_Stress_Yield_Risk.ipynb) · [Open in Colab](https://colab.research.google.com/github/naishadhvytla/minihackathon02/blob/main/UC04_Crop_Stress_Yield_Risk.ipynb) |
 | Sponsor report (with limitations and the release/defer decision) | [`reports/Sponsor_Report.pdf`](reports/Sponsor_Report.pdf) · [markdown](reports/Sponsor_Report.md) |
-| Dashboard (Netlify front end, Supabase data) | [`dashboard/`](dashboard) |
+| Dashboard (Netlify front end, Supabase data) | **[uc04-crop-stress-minihackathon02.netlify.app](https://uc04-crop-stress-minihackathon02.netlify.app)** · source in [`dashboard/`](dashboard) |
 | All evaluated outputs (ranked queue, metrics, groups, robustness, …) | [`outputs/`](outputs) |
 | Raw data (original zip) | [`data/UC04_Agriculture.zip`](data/UC04_Agriculture.zip) |
 

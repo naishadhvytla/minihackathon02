@@ -1,0 +1,25 @@
+scenario,model,ROC-AUC,Cost per 1k obs
+Clean,Logistic Regression,0.6724450884701118,10557.65430065467
+Clean,Random Forest,0.6723533147224947,10572.147651006711
+Clean,XGBoost,0.670589469685806,10603.769506320254
+Clean,LightGBM,0.6701549435119124,10637.367727590892
+20 % of measurements lost,Logistic Regression,0.669695774092746,10612.333758801005
+20 % of measurements lost,Random Forest,0.6710078395029926,10614.968913410466
+20 % of measurements lost,XGBoost,0.668358344642858,10632.097418371968
+20 % of measurements lost,LightGBM,0.6681971591777466,10646.590768724009
+Soil-moisture probe offline,Logistic Regression,0.6683531016290323,10617.604068019928
+Soil-moisture probe offline,Random Forest,0.6664664826852544,10701.270226870342
+Soil-moisture probe offline,XGBoost,0.6607385843059054,10665.036850990242
+Soil-moisture probe offline,LightGBM,0.6578316152155275,10723.010252398402
+No plot history (new plot),Logistic Regression,0.6158811831039547,11080.732490632849
+No plot history (new plot),Random Forest,0.65336615666444,11025.39424383415
+No plot history (new plot),XGBoost,0.542143199593059,12092.6318606662
+No plot history (new plot),LightGBM,0.5835506301793836,11499.722073537283
+No canopy patch,Logistic Regression,0.6721076084655913,10573.465228311443
+No canopy patch,Random Forest,0.6715906464621343,10576.759171573269
+No canopy patch,XGBoost,0.6700903877038579,10606.404660929715
+No canopy patch,LightGBM,0.6696136905581822,10620.23922262939
+"Sensor drift (+3 °C, −10 % moisture)",Logistic Regression,0.6724480532695967,10560.289455264134
+"Sensor drift (+3 °C, −10 % moisture)",Random Forest,0.671939976062005,10590.593733272945
+"Sensor drift (+3 °C, −10 % moisture)",XGBoost,0.668951926907658,10668.33079425207
+"Sensor drift (+3 °C, −10 % moisture)",LightGBM,0.6689494488394245,10641.979248157451

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UC04 · Crop Stress &amp; Yield Risk — Field Review Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">UC04</div>
+    <div>
+      <h1>Crop Stress &amp; Yield Risk</h1>
+      <p class="sub">Field-review decision console · Mini Hackathon 02 · Naishadh Vytla, Trivikram, Hasini, Akhil</p>
+    </div>
+  </div>
+  <div class="source" id="source">loading…</div>
+</header>
+
+<div class="banner">Simulated data. Scores rank plot observations for a <b>field review</b> within the 15 % capacity. They are not a crop diagnosis and do not show that any treatment works.</div>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="exec">Executive view</button>
+  <button class="tab" data-tab="queue">Review queue</button>
+  <button class="tab" data-tab="models">Models</button>
+  <button class="tab" data-tab="evidence">Evidence &amp; reliability</button>
+  <button class="tab" data-tab="groups">Plot groups</button>
+  <button class="tab" data-tab="data">Trusted data</button>
+  <button class="tab" data-tab="limits">Decision &amp; limits</button>
+</nav>
+
+<main>
+<!-- EXECUTIVE -->
+<section id="exec" class="panel active">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card"><h3>Daily review load</h3><p class="hint">Eligible observations per day and how many the 15 % cap lets the team visit.</p><canvas id="dailyChart" height="150"></canvas></div>
+    <div class="card"><h3>What the decision rests on</h3><div id="execNarrative" class="narr"></div></div>
+  </div>
+  <div class="grid3" id="headlineCards"></div>
+</section>
+
+<!-- QUEUE -->
+<section id="queue" class="panel">
+  <div class="filters">
+    <label>Date <select id="fDate"></select></label>
+    <label>Crop <select id="fCrop"><option value="">All</option><option>maize</option><option>wheat</option><option>soybean</option></select></label>
+    <label>State <select id="fState"><option value="">Review + uncertain</option><option>Review</option><option>Review – uncertain</option><option>Monitor – uncertain</option></select></label>
+    <label>Plot <input id="fPlot" placeholder="e.g. PL000146"></label>
+    <span class="count" id="qCount"></span>
+  </div>
+  <div class="legend">
+    <span class="pill s-review">Review</span> high risk, evidence complete
+    <span class="pill s-review-u">Review – uncertain</span> in the queue, but evidence is weak or score is near the cut-off: confirm before acting
+    <span class="pill s-monitor-u">Monitor – uncertain</span> just below the cut-off or weak evidence: candidate if capacity frees up
+  </div>
+  <div class="tablewrap"><table class="q" id="qTable"><thead><tr>
+    <th>#</th><th>Plot</th><th>Farm</th><th>Crop</th><th>7-day stress risk</th><th>Expected yield loss (80 % range)</th><th>State</th><th>Why uncertain</th>
+  </tr></thead><tbody></tbody></table></div>
+  <div class="pager"><button id="prev">← Prev</button><span id="pageInfo"></span><button id="next">Next →</button></div>
+</section>
+
+<!-- MODELS -->
+<section id="models" class="panel">
+  <div class="card"><h3>Four model families on unseen test plots</h3>
+    <p class="hint">Split by plot (no test plot seen in training). Cost = 1 per visit + 4 per unneeded visit + 60 per missed stress event, per 1,000 observations, top 15 % per day.</p>
+    <div class="tablewrap"><table id="cmpTable"></table></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Business cost per 1k observations</h3><canvas id="costChart" height="170"></canvas></div>
+    <div class="card"><h3>Ranking quality (ROC-AUC)</h3><canvas id="aucChart" height="170"></canvas></div>
+  </div>
+  <div class="card"><h3>Why this model</h3><div id="whyModel" class="narr"></div></div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence" class="panel">
+  <div class="grid2">
+    <div class="card"><h3>Does each kind of evidence earn its place?</h3><p class="hint">Chosen model retrained with feature blocks added one at a time.</p><div class="tablewrap"><table id="ablTable"></table></div><div id="ablNote" class="narr"></div></div>
+    <div class="card"><h3>Calibration &amp; uncertainty (test plots)</h3><div id="calib" class="narr"></div></div>
+  </div>
+  <div class="card"><h3>Reliability under input failures — cost per 1k obs</h3><p class="hint">Test inputs broken on purpose, models not retrained. Darker = more expensive.</p><div class="tablewrap"><table id="robTable" class="heat"></table></div></div>
+  <div class="card"><h3>Where the errors are</h3><div class="tablewrap"><table id="errTable"></table></div></div>
+</section>
+
+<!-- GROUPS -->
+<section id="groups" class="panel">
+  <div class="card"><h3>Plot groups</h3><p class="hint">Built from measurement profiles only (no outcomes), then compared on outcomes. "No stable group" = plots almost equally close to two groups.</p><div class="tablewrap"><table id="grpTable"></table></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Stress rate by group</h3><canvas id="grpChart" height="170"></canvas></div>
+    <div class="card"><h3>By crop</h3><div class="tablewrap"><table id="cropTable"></table></div></div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data" class="panel">
+  <div class="grid2">
+    <div class="card"><h3>Reconciliation: delivered → eligible</h3><div class="tablewrap"><table id="reconTable"></table></div></div>
+    <div class="card"><h3>Problems found in the raw delivery</h3><div class="tablewrap"><table id="dqTable"></table></div></div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section id="limits" class="panel">
+  <div class="card decision"><h3>Release decision</h3><div id="decision" class="narr"></div></div>
+  <div class="card"><h3>Limitations</h3><div id="limitsText" class="narr"></div></div>
+</section>
+</main>
+
+<aside id="drawer" class="drawer"><button class="close" id="closeDrawer">×</button><div id="drawerBody"></div></aside>
+<footer>UC04 Student use case · simulated data · built by Naishadh Vytla, Trivikram, Hasini, Akhil</footer>
+<script src="app.js"></script>
+</body>
+</html>

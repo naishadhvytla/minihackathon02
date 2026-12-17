@@ -1,0 +1,13 @@
+step,count
+Delivered objects,500000
+Exact repeat deliveries (dropped),8157
+Conflicting deliveries (superseded by clean copy),1843
+Unique observations after reconciliation,490000
+…with event time recovered from plot sequence,10784
+…with farm recovered from plot,10795
+…with crop recovered from plot,3595
+…ineligible: >2 of 5 core measurements missing or identity/time unresolved,0
+Eligible observations (decision view),490000
+Objects outside the decision view,10000
+"Eligible with unresolved/contradictory outcome label (scored, not used to train/evaluate)",4343
+Field notes quarantined as hidden instructions,5290

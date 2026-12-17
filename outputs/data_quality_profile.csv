@@ -1,0 +1,32 @@
+issue,count
+delivered_objects,500000
+unique_record_ids,490000
+duplicate_deliveries,10000
+observed_at_conflicting_delivery,2000
+observed_at_unknown,3590
+observed_at_impossible_or_other_format,7380
+soil_moisture_pct_sentinel_or_blank,5825
+soil_moisture_pct_comma_decimal,2175
+soil_moisture_pct_padded_whitespace,2795
+air_temperature_c_sentinel_or_blank,3916
+air_temperature_c_comma_decimal,2198
+air_temperature_c_padded_whitespace,2725
+rainfall_mm_sentinel_or_blank,3754
+rainfall_mm_comma_decimal,1948
+rainfall_mm_padded_whitespace,2721
+canopy_index_sentinel_or_blank,3828
+canopy_index_comma_decimal,2154
+canopy_index_padded_whitespace,2820
+growth_day_sentinel_or_blank,3929
+growth_day_comma_decimal,0
+growth_day_padded_whitespace,2778
+farm_id_invalid (blank/unknown/G99),11021
+crop_type_case_or_space_variants,7366
+crop_type_unknown,3657
+canopy_patch_missing,391068
+canopy_patch_wrong_shape,11226
+field_note_blank_or_NA,5529
+field_note_hidden_instruction,5404
+stress_label_text (yes/no),3677
+stress_label_invalid (2),1802
+stress_label_missing,1833

@@ -24,7 +24,7 @@ Open the notebook in Colab and choose **Runtime → Run all**. It downloads the 
 | Eligible observations | 490,000 |
 | Outside the decision view (repeat / conflicting deliveries) | 10,000 |
 | Selected for field review | 73,480 (15.00 %) |
-| Selected but marked uncertain | 16,198 |
+| Selected but marked uncertain | 19,470 |
 
 **Model comparison on unseen plots** (split by plot; cost = 1 per visit + 4 per unneeded visit + 60 per missed event, top 15 % per day):
 

@@ -18,9 +18,9 @@ subtitle: "Sponsor report · Mini Hackathon 02"
 | Objects outside the decision view (repeat or conflicting deliveries) | **10,000** |
 | Observations selected for field review | **73,480** |
 | Capacity used, as a share of eligible observations | **15.00 %** (no day above 15 %) |
-| Selected but marked *uncertain* | **16,198** |
+| Selected but marked *uncertain* | **19,470** |
 
-**Headline.** Logistic Regression, on numerical and plot-history features, ranks unseen plots with ROC-AUC **0.672**. In the daily top 15 %, **40.8 %** of visits find a stress event, against a 22.9 % base rate. Cost per 1,000 observations: **10,583** for the model, compared with 10,776 for a "driest plots first" rule, 12,321 for random visits and 13,739 for no visits. Stress follows 23 % of observations but capacity is 15 %, so even perfect foresight (4,907) would miss about a third of events.
+**Headline.** Logistic Regression, on numerical and plot-history features, ranks unseen plots with ROC-AUC **0.672**. In the daily top 15 %, **40.9 %** of visits find a stress event, against a 22.9 % base rate. Cost per 1,000 observations: **10,568** for the model, compared with 10,776 for a "driest plots first" rule, 12,321 for random visits and 13,739 for no visits. Stress follows 23 % of observations but capacity is 15 %, so even perfect foresight (4,907) would miss about a third of events.
 
 ## 2. Trusted evidence: what was wrong with the delivery and how we fixed it
 
@@ -88,9 +88,11 @@ The dry, thin-canopy group has more than twice the stress rate of the others. Cr
 
 The dashboard has seven views. The **review queue** filters by day, crop and state. Each record shows its risk, expected loss with its range, plot group, measurements, the features that pushed the score up and full provenance. Decision states:
 
-* **Review**: in the day's top 15 %, with complete evidence (57,282).
-* **Review – uncertain**: in the queue, but evidence is weak (two measurements missing, no earlier reading, recovered time or identity, conflicting delivery) or the score is within ±0.02 of the cut-off (16,198). Confirm before acting.
-* **Monitor – uncertain**: just below the cut-off or weak evidence (61,746). These are the candidates if capacity frees up.
+* **Review**: in the day's top 15 %, with complete evidence (54,010).
+* **Review – uncertain**: in the queue, but evidence is weak (two measurements missing, no earlier reading, recovered time or identity, conflicting delivery) or the score is within ±0.02 of the cut-off (19,470). Confirm before acting.
+* **Monitor – uncertain**: just below the cut-off or weak evidence (54,949). These are the candidates if capacity frees up.
+
+The queue is ranked on the raw model score. Isotonic calibration turns scores into steps, which would create ties at the cut-off. The calibrated probability is what users see.
 
 ## 7. Failure and readiness evidence
 
@@ -104,7 +106,7 @@ The dashboard has seven views. The **review queue** filters by day, crop and sta
 | Sensor drift (+3 °C, −10 % moisture) | 10,560 |
 | Hidden instruction in every note | 0 decisions changed |
 
-**Error investigation.** Missed events have a lower true loss (median 11.5 %) than hits (17.4 %), so the queue tends to catch the more severe events. A new plot's first reading is the weakest case: only 2.5 % of such observations become successful visits, against 6.2 % for observations with history. These records are flagged uncertain. Errors are spread evenly across crops and farms.
+**Error investigation.** Missed events have a lower true loss (median 11.5 %) than hits (17.4 %), so the queue tends to catch the more severe events. A new plot's first reading is the weakest case: only 2.6 % of such observations become successful visits, against 6.3 % for observations with history. These records are flagged uncertain. Errors are spread evenly across crops and farms.
 
 **Speed and cost.** The full pipeline (cleaning, all four families, bootstrap, ablation, 5-fold out-of-fold scoring of 490,000 observations) runs in about 4–5 minutes on a 2-core CPU. Scoring 1,000 observations takes about 1 ms.
 

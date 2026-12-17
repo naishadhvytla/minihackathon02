@@ -11,6 +11,7 @@ Decision-support prototype for the **UC04 Agricultural Crop Stress and Yield Ris
 | Sponsor report (with limitations and the release/defer decision) | [`Outputs/Sponsor_Report.pdf`](Outputs/Sponsor_Report.pdf) · [markdown](Outputs/Sponsor_Report.md) |
 | Dashboard (Netlify front end, Supabase data) | **[uc04-crop-stress-minihackathon02.netlify.app](https://uc04-crop-stress-minihackathon02.netlify.app)** · source in [`Dashboard/`](Dashboard) |
 | All evaluated outputs (ranked queue, metrics, groups, robustness, …) | [`Outputs/`](Outputs) |
+| Uncleaned and cleaned data as CSV (converted from the source JSON) | `Outputs/UC04_uncleaned_source.csv.gz` (500,000 rows as delivered) · `Outputs/UC04_cleaned.csv.gz` (490,000 reconciled rows). Gzipped here because GitHub limits files to 100 MB; the notebook writes plain `.csv`. |
 | Raw data (organiser zip), requirements, rerun steps | [`Support/`](Support) |
 
 ## Run it

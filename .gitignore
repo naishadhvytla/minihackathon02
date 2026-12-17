@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 Support/input/*.json
 .env
+Outputs/UC04_cleaned.csv
+Outputs/UC04_uncleaned_source.csv

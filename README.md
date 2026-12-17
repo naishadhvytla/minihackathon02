@@ -1,4 +1,4 @@
-# minihackathon02 — UC04 Crop Stress & Yield Risk
+# Minihackathon02 — UC04 Crop Stress & Yield Risk
 
 Decision-support prototype for the **UC04 Agricultural Crop Stress and Yield Risk** use case: 500,000 deliberately unclean JSON records → a capacity-capped (15 %) field-review queue with 7-day stress risk, expected yield loss, uncertainty, plot groups and a sponsor narrative.
 
